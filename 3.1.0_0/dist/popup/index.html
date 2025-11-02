@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base target="_blank">
+  <title>Popup</title>
+  <script>
+    // Suppress aria-hidden accessibility warnings from UI library
+    (function() {
+      const originalWarn = console.warn;
+      const originalError = console.error;
+      
+      console.warn = function(...args) {
+        if (args[0] && typeof args[0] === 'string' && 
+            args[0].includes('aria-hidden') && args[0].includes('Blocked')) {
+          return; // Suppress aria-hidden warnings
+        }
+        originalWarn.apply(console, args);
+      };
+      
+      console.error = function(...args) {
+        if (args[0] && typeof args[0] === 'string' && 
+            args[0].includes('aria-hidden') && args[0].includes('Blocked')) {
+          return; // Suppress aria-hidden errors
+        }
+        originalError.apply(console, args);
+      };
+      
+      // Also suppress warnings from Chrome's accessibility checker
+      if (window.chrome && window.chrome.runtime && window.chrome.runtime.onConnect) {
+        const observer = new MutationObserver(function(mutations) {
+          // Suppress aria-hidden warnings at DOM level
+          mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1 && node.hasAttribute && node.hasAttribute('aria-hidden')) {
+                // Remove focus from descendants to prevent warning
+                const focused = node.querySelector(':focus');
+                if (focused) {
+                  focused.blur();
+                }
+              }
+            });
+          });
+        });
+        
+        // Start observing when DOM is ready
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        } else {
+          document.addEventListener('DOMContentLoaded', function() {
+            observer.observe(document.body, { childList: true, subtree: true });
+          });
+        }
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="/dist/assets/popup.9941d5d8.js"></script>
+  <link rel="modulepreload" crossorigin href="/dist/assets/modulepreload-polyfill.c7c6310f.js">
+  <link rel="stylesheet" href="/dist/assets/index.8e34f426.css">
+</head>
+<body style="min-width: 100px">
+  <div id="app"></div>
+  
+</body>
+</html>

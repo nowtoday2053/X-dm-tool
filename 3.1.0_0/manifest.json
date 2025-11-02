@@ -1,0 +1,36 @@
+{
+   "action": {
+      "default_icon": "assets/icon-512.png",
+      "default_popup": "./dist/popup/index.html"
+   },
+   "background": {
+      "service_worker": "./dist/background/index.mjs"
+   },
+   "content_scripts": [ {
+      "js": [ "./dist/contentScripts/index.global.js" ],
+      "matches": [ "https://*.twitter.com/*", "https://*.x.com/*" ],
+      "run_at": "document_start"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+   },
+   "default_locale": "en",
+   "description": "__MSG_extDescription__",
+   "homepage_url": "https://twdm.extensionsfox.com/",
+   "host_permissions": [ "*://*.twitter.com/*", "*://*.x.com/*" ],
+   "icons": {
+      "128": "assets/icon-512.png",
+      "16": "assets/icon-512.png",
+      "48": "assets/icon-512.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjfaSuL4uAzD1chg9Db04HgPo9EOy4io+nwuaIr0Q8nFC05SRRqMHTu+sA8/3E5sjG0w8xN3el6FbykzIHuuXOWBT9mQGEbKuDurqFhLDZnj4kC1WiqCtAbQ5B7YUfvV7jd87QvQLoh5jCmMGKDufW8Cb22WkK4Mf4M11AqnI0x5+eHDnHueRJQbV++UHQ8xz5ltSvTb5vUoRlxiwh0bzZmVK10nWPacgbqKVccbXBt2Ba8b/Wu9P1ZTYZ4K6lSjPUUwfQJGbI/Ue4+kz2GvQtWMzsNry/EH7CwhZz8hl8/GlJWnEOb2LkyI0/vJ1E59orrz/fDar7LLzADj+ClwqbQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "permissions": [ "cookies", "storage", "tabs", "unlimitedStorage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "3.1.0",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "dist/contentScripts/style.css", "assets/*" ]
+   } ]
+}
